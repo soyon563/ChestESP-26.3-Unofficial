@@ -8,7 +8,6 @@
 package net.wimods.chestesp;
 
 import net.minecraft.client.renderer.rendertype.LayeringTransform;
-import net.minecraft.client.renderer.rendertype.OutputTarget;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
 
@@ -22,7 +21,6 @@ public enum ChestEspRenderLayers
 	public static final RenderType LINES = RenderType.create("chestesp:lines",
 		RenderSetup.builder(ChestEspPipelines.DEPTH_TEST_LINES)
 			.setLayeringTransform(LayeringTransform.VIEW_OFFSET_Z_LAYERING)
-			.setOutputTarget(OutputTarget.ITEM_ENTITY_TARGET)
 			.createRenderSetup());
 	
 	/**
@@ -33,7 +31,6 @@ public enum ChestEspRenderLayers
 		RenderType.create("chestesp:esp_lines",
 			RenderSetup.builder(ChestEspPipelines.ESP_LINES)
 				.setLayeringTransform(LayeringTransform.VIEW_OFFSET_Z_LAYERING)
-				.setOutputTarget(OutputTarget.ITEM_ENTITY_TARGET)
 				.createRenderSetup());
 	
 	/**

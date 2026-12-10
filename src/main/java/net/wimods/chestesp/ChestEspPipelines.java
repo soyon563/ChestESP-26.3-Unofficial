@@ -9,12 +9,12 @@ package net.wimods.chestesp;
 
 import java.util.Optional;
 
-import com.mojang.blaze3d.PrimitiveTopology;
-import com.mojang.blaze3d.pipeline.BlendFunction;
-import com.mojang.blaze3d.pipeline.ColorTargetState;
-import com.mojang.blaze3d.pipeline.DepthStencilState;
-import com.mojang.blaze3d.pipeline.RenderPipeline;
-import com.mojang.blaze3d.pipeline.RenderPipeline.Snippet;
+import com.mojang.renderpearl.api.pipeline.BlendFunction;
+import com.mojang.renderpearl.api.pipeline.ColorTargetState;
+import com.mojang.renderpearl.api.pipeline.DepthStencilState;
+import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline.Snippet;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 
 import net.minecraft.client.renderer.RenderPipelines;
@@ -24,13 +24,9 @@ public enum ChestEspPipelines
 {
 	;
 	
-	/**
-	 * Similar to the RENDERTYPE_LINES Snippet, but without fog.
-	 */
-	public static final Snippet FOGLESS_LINES_SNIPPET = RenderPipeline
+	/** Uses Minecraft's 26.3 line shaders with translucent blending. */
+	public static final Snippet LINES_SNIPPET = RenderPipeline
 		.builder(RenderPipelines.LINES_SNIPPET)
-		.withVertexShader(Identifier.parse("chestesp:core/fogless_lines"))
-		.withFragmentShader(Identifier.parse("chestesp:core/fogless_lines"))
 		.withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
 		.withCull(false)
 		.withVertexBinding(0,
@@ -38,19 +34,19 @@ public enum ChestEspPipelines
 		.withPrimitiveTopology(PrimitiveTopology.LINES).buildSnippet();
 	
 	/**
-	 * Similar to the LINES ShaderPipeline, but with no fog.
+	 * Based on the vanilla line pipeline, with depth testing enabled.
 	 */
 	public static final RenderPipeline DEPTH_TEST_LINES =
-		RenderPipelines.register(RenderPipeline.builder(FOGLESS_LINES_SNIPPET)
+		RenderPipelines.register(RenderPipeline.builder(LINES_SNIPPET)
 			.withLocation(
 				Identifier.parse("chestesp:pipeline/depth_test_lines"))
 			.withDepthStencilState(DepthStencilState.DEFAULT).build());
 	
 	/**
-	 * Similar to the LINES ShaderPipeline, but with no depth test or fog.
+	 * Based on the vanilla line pipeline, with depth testing disabled.
 	 */
 	public static final RenderPipeline ESP_LINES =
-		RenderPipelines.register(RenderPipeline.builder(FOGLESS_LINES_SNIPPET)
+		RenderPipelines.register(RenderPipeline.builder(LINES_SNIPPET)
 			.withLocation(Identifier.parse("chestesp:pipeline/esp_lines"))
 			.withDepthStencilState(Optional.empty()).build());
 	

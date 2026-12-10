@@ -9,10 +9,15 @@ package net.wimods.chestesp.util;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
+import java.util.OptionalDouble;
 
+import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.renderpearl.api.commands.RenderPass;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.StagedVertexBuffer;
 import net.minecraft.client.renderer.rendertype.RenderType;
 
@@ -69,7 +74,17 @@ public final class WiModsBufferSource
 	{
 		StagedVertexBuffer.ExecuteInfo info = stagedBuffer.getExecuteInfo(draw);
 		
-		if(info != null)
-			type.prepare().drawFromBuffer(info);
+		if(info == null)
+			return;
+		
+		RenderTarget target =
+			Minecraft.getInstance().gameRenderer.mainRenderTarget();
+		try(RenderPass renderPass = RenderSystem.getDevice()
+			.createCommandEncoder().createRenderPass(() -> "ChestESP",
+				target.getColorTextureView(), Optional.empty(),
+				target.getDepthTextureView(), OptionalDouble.empty()))
+		{
+			type.prepare().drawFromBuffer(info, renderPass);
+		}
 	}
 }

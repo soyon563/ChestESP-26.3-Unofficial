@@ -160,7 +160,7 @@ processResources {
 }
 
 tasks.withType(JavaCompile).configureEach {
-	// Minecraft 26.1 (26.1-snapshot-1) upwards uses Java 25.
+	// Minecraft 26.1 and upwards uses Java 25.
 	it.options.release = 25
 }
 
