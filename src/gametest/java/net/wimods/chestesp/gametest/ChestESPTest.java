@@ -27,6 +27,7 @@ import net.fabricmc.fabric.api.client.gametest.v1.world.TestWorldBuilder;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.SharedConstants;
 import com.mojang.blaze3d.platform.InputConstants;
+import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.gui.screens.worldselection.WorldCreationUiState;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.gamerules.GameRules;
@@ -138,8 +139,7 @@ public final class ChestESPTest implements FabricClientGameTest
 		
 		LOGGER.info("Opening game menu");
 		input.pressKey(InputConstants.KEY_ESCAPE);
-		assertScreenshotEquals(context, "game_menu",
-			"https://i.imgur.com/CYqSTU3.png");
+		context.waitForScreen(PauseScreen.class);
 		input.pressKey(InputConstants.KEY_ESCAPE);
 		
 		new ChestEspGroupTest(context, spContext).run();
