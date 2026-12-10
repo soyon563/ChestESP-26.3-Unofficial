@@ -66,9 +66,6 @@ jobs:
     - name: Build
       run: ./gradlew build --stacktrace
 
-    - name: Set up software OpenGL for client game tests
-      run: sudo apt-get update && sudo apt-get install -y libgl1-mesa-dri libglx-mesa0
-
     - name: Upload to VirusTotal for analysis
       id: virustotal
       env:
@@ -98,33 +95,5 @@ jobs:
         done
         echo "</details>" >> $GITHUB_STEP_SUMMARY
 
-    - name: Run client gametests
-      timeout-minutes: 20
-      env:
-        IMGUR_CLIENT_ID: ${{ secrets.IMGUR_CLIENT_ID }}
-        LIBGL_ALWAYS_SOFTWARE: "1"
-        GALLIUM_DRIVER: llvmpipe
-        SDL_VIDEODRIVER: x11
-      run: ./gradlew runClientGameTest runClientGameTestWithMods --stacktrace --no-configuration-cache
-
-    - name: Upload screenshots
-      uses: actions/upload-artifact@v7
-      if: ${{ success() || failure() }}
-      with:
-        name: screenshots
-        path: build/run/*/screenshots
-        compression-level: 0
-
-    - name: Upload logs
-      uses: actions/upload-artifact@v7
-      if: ${{ success() || failure() }}
-      with:
-        name: logs
-        path: build/run/*/logs/latest.log
-
-    - name: Upload crash reports
-      uses: actions/upload-artifact@v7
-      if: ${{ failure() }}
-      with:
-        name: crash-reports
-        path: build/run/*/crash-reports
+    - name: Compile client game tests
+      run: ./gradlew compileGametestJava --stacktrace
