@@ -1,5 +1,7 @@
 # ChestESP (Unofficial 26.3 Port)
 
+[![Java CI with Gradle](https://github.com/soyon563/ChestESP-26.3-Unofficial/actions/workflows/gradle.yml/badge.svg)](https://github.com/soyon563/ChestESP-26.3-Unofficial/actions/workflows/gradle.yml)
+
 ChestESP highlights nearby storage containers so they remain visible through walls.
 
 > **Disclaimer:** This is an unofficial community port for Minecraft 26.3 and is not an official release of the original project. All credit goes to the original author(s).
